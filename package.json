@@ -1,0 +1,19 @@
+{
+  "name": "inventory-allocation-system",
+  "version": "1.0.0",
+  "description": "Smart Inventory Allocation System using Node.js, Express, Sequelize and PostgreSQL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "Kunal Taneja",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "pg": "^8.19.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.7"
+  }
+}

@@ -1,0 +1,37 @@
+CREATE TABLE "Products" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE "StockBatches" (
+    id SERIAL PRIMARY KEY,
+    "productId" INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    "remainingQuantity" INTEGER NOT NULL,
+    "receivedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY ("productId") REFERENCES "Products"(id)
+);
+
+CREATE TABLE "Orders" (
+    id SERIAL PRIMARY KEY,
+    "productId" INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY ("productId") REFERENCES "Products"(id)
+);
+
+CREATE TABLE "OrderAllocations" (
+    id SERIAL PRIMARY KEY,
+    "orderId" INTEGER NOT NULL,
+    "batchId" INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY ("orderId") REFERENCES "Orders"(id),
+    FOREIGN KEY ("batchId") REFERENCES "StockBatches"(id)
+);
