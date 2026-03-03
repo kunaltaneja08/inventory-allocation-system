@@ -156,20 +156,29 @@ npm start
 Server will run at:
 
 http://localhost:3000
-Features
 
-FIFO stock allocation
+Assumptions
 
-Transaction handling for order placement
+Orders are placed for a single product at a time.
 
-Clean MVC architecture
+Inventory allocation follows FIFO.
 
-Sequelize associations
+Stock batches always belong to a valid product.
 
-RESTful API design
+Database transactions maintain consistency.
 
-Cloud deployment on Railway
+Deliverables
+
+This repository contains:
+
+Working backend code
+
+SQL schema (schema.sql)
+
+API endpoints for inventory management
+
+FIFO stock allocation logic
 
 Author
 
-Kunal Taneja.
+Kunal Taneja
